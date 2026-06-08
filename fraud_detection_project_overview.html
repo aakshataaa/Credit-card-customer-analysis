@@ -1,0 +1,129 @@
+
+<style>
+.proj-wrap{padding:1.5rem 0;font-family:var(--font-sans)}
+.proj-title{font-size:18px;font-weight:500;color:var(--color-text-primary);margin:0 0 4px}
+.proj-sub{font-size:13px;color:var(--color-text-secondary);margin:0 0 1.5rem}
+.metrics-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:1.5rem}
+.metric{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:.75rem 1rem}
+.metric-label{font-size:12px;color:var(--color-text-secondary);margin:0 0 4px}
+.metric-value{font-size:22px;font-weight:500;color:var(--color-text-primary);margin:0}
+.metric-sub{font-size:11px;color:var(--color-text-secondary);margin:2px 0 0}
+.pipeline{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:1.5rem}
+.stage{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:.85rem 1rem}
+.stage-num{font-size:11px;font-weight:500;color:var(--color-text-secondary);margin:0 0 4px}
+.stage-title{font-size:13px;font-weight:500;color:var(--color-text-primary);margin:0 0 6px}
+.stage-desc{font-size:12px;color:var(--color-text-secondary);margin:0;line-height:1.5}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:var(--border-radius-md);margin:2px 2px 2px 0}
+.tag-blue{background:var(--color-background-info);color:var(--color-text-info)}
+.tag-green{background:var(--color-background-success);color:var(--color-text-success)}
+.tag-warn{background:var(--color-background-warning);color:var(--color-text-warning)}
+.tag-danger{background:var(--color-background-danger);color:var(--color-text-danger)}
+.models-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:1.5rem}
+.model-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:.85rem 1rem}
+.model-name{font-size:13px;font-weight:500;color:var(--color-text-primary);margin:0 0 8px}
+.bar-row{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.bar-label{font-size:11px;color:var(--color-text-secondary);width:80px;flex-shrink:0}
+.bar-track{flex:1;height:6px;background:var(--color-background-secondary);border-radius:3px;overflow:hidden}
+.bar-fill{height:100%;border-radius:3px;transition:width 0.6s ease}
+.bar-val{font-size:11px;color:var(--color-text-secondary);width:36px;text-align:right;flex-shrink:0}
+.best-badge{display:inline-block;font-size:10px;padding:2px 7px;border-radius:var(--border-radius-md);background:var(--color-background-success);color:var(--color-text-success);margin-left:6px}
+.section-label{font-size:12px;font-weight:500;color:var(--color-text-secondary);margin:0 0 8px;text-transform:uppercase;letter-spacing:0.05em}
+.divider{border:none;border-top:0.5px solid var(--color-border-tertiary);margin:1.25rem 0}
+</style>
+<div class="proj-wrap">
+  <h2 class="sr-only">Credit Card Fraud Detection — ML Final Project Overview</h2>
+  <p class="proj-title">Credit Card Fraud Detection</p>
+  <p class="proj-sub">ML Final Project — Python · NumPy · Statistics · Applied Data Science</p>
+
+  <div class="metrics-grid">
+    <div class="metric">
+      <p class="metric-label">Best ROC-AUC</p>
+      <p class="metric-value">1.000</p>
+      <p class="metric-sub">Random Forest</p>
+    </div>
+    <div class="metric">
+      <p class="metric-label">F1 Score</p>
+      <p class="metric-value">0.974</p>
+      <p class="metric-sub">On held-out test set</p>
+    </div>
+    <div class="metric">
+      <p class="metric-label">Dataset size</p>
+      <p class="metric-value">10,000</p>
+      <p class="metric-sub">2% fraud rate (realistic)</p>
+    </div>
+    <div class="metric">
+      <p class="metric-label">Models trained</p>
+      <p class="metric-value">4</p>
+      <p class="metric-sub">LR · RF · GBM · Ensemble</p>
+    </div>
+  </div>
+
+  <p class="section-label">Project pipeline</p>
+  <div class="pipeline">
+    <div class="stage">
+      <p class="stage-num">01</p>
+      <p class="stage-title">EDA & Statistics</p>
+      <p class="stage-desc">Distribution analysis, Mann-Whitney U test, correlation heatmap, skewness & kurtosis</p>
+    </div>
+    <div class="stage">
+      <p class="stage-num">02</p>
+      <p class="stage-title">Feature Engineering</p>
+      <p class="stage-desc">Log transform, interaction terms, z-score anomaly signal, night-time & high-value flags</p>
+    </div>
+    <div class="stage">
+      <p class="stage-num">03</p>
+      <p class="stage-title">SMOTE Balancing</p>
+      <p class="stage-desc">Manual NumPy SMOTE implementation. Minority class upsampled from 160 → 7840 samples</p>
+    </div>
+    <div class="stage">
+      <p class="stage-num">04</p>
+      <p class="stage-title">Model Evaluation</p>
+      <p class="stage-desc">ROC-AUC, Precision-Recall, MCC, confusion matrix, threshold tuning, 5-fold CV</p>
+    </div>
+  </div>
+
+  <p class="section-label">Model results</p>
+  <div class="models-grid">
+    <div class="model-card">
+      <p class="model-name">Random Forest <span class="best-badge">best</span></p>
+      <div class="bar-row"><span class="bar-label">ROC-AUC</span><div class="bar-track"><div class="bar-fill" style="width:100%;background:#4CAF50"></div></div><span class="bar-val">1.000</span></div>
+      <div class="bar-row"><span class="bar-label">F1 Score</span><div class="bar-track"><div class="bar-fill" style="width:97.4%;background:#4CAF50"></div></div><span class="bar-val">0.974</span></div>
+      <div class="bar-row"><span class="bar-label">MCC</span><div class="bar-track"><div class="bar-fill" style="width:97.4%;background:#4CAF50"></div></div><span class="bar-val">0.974</span></div>
+    </div>
+    <div class="model-card">
+      <p class="model-name">Gradient Boosting</p>
+      <div class="bar-row"><span class="bar-label">ROC-AUC</span><div class="bar-track"><div class="bar-fill" style="width:99.9%;background:#FF9800"></div></div><span class="bar-val">0.999</span></div>
+      <div class="bar-row"><span class="bar-label">F1 Score</span><div class="bar-track"><div class="bar-fill" style="width:97.4%;background:#FF9800"></div></div><span class="bar-val">0.974</span></div>
+      <div class="bar-row"><span class="bar-label">MCC</span><div class="bar-track"><div class="bar-fill" style="width:97.4%;background:#FF9800"></div></div><span class="bar-val">0.974</span></div>
+    </div>
+    <div class="model-card">
+      <p class="model-name">Ensemble (Soft Voting)</p>
+      <div class="bar-row"><span class="bar-label">ROC-AUC</span><div class="bar-track"><div class="bar-fill" style="width:99.9%;background:#9C27B0"></div></div><span class="bar-val">0.999</span></div>
+      <div class="bar-row"><span class="bar-label">F1 Score</span><div class="bar-track"><div class="bar-fill" style="width:97.4%;background:#9C27B0"></div></div><span class="bar-val">0.974</span></div>
+      <div class="bar-row"><span class="bar-label">MCC</span><div class="bar-track"><div class="bar-fill" style="width:97.4%;background:#9C27B0"></div></div><span class="bar-val">0.974</span></div>
+    </div>
+    <div class="model-card">
+      <p class="model-name">Logistic Regression</p>
+      <div class="bar-row"><span class="bar-label">ROC-AUC</span><div class="bar-track"><div class="bar-fill" style="width:99.9%;background:#2196F3"></div></div><span class="bar-val">0.999</span></div>
+      <div class="bar-row"><span class="bar-label">F1 Score</span><div class="bar-track"><div class="bar-fill" style="width:94.9%;background:#2196F3"></div></div><span class="bar-val">0.949</span></div>
+      <div class="bar-row"><span class="bar-label">MCC</span><div class="bar-track"><div class="bar-fill" style="width:94.8%;background:#2196F3"></div></div><span class="bar-val">0.948</span></div>
+    </div>
+  </div>
+
+  <hr class="divider">
+  <p class="section-label">Techniques covered</p>
+  <div>
+    <span class="tag tag-blue">NumPy SMOTE</span>
+    <span class="tag tag-blue">RobustScaler</span>
+    <span class="tag tag-blue">Stratified K-Fold</span>
+    <span class="tag tag-green">ROC-AUC</span>
+    <span class="tag tag-green">Precision-Recall</span>
+    <span class="tag tag-green">MCC</span>
+    <span class="tag tag-warn">Mann-Whitney U</span>
+    <span class="tag tag-warn">Z-score anomaly</span>
+    <span class="tag tag-warn">Skewness & Kurtosis</span>
+    <span class="tag tag-danger">Imbalanced data</span>
+    <span class="tag tag-danger">Threshold tuning</span>
+    <span class="tag tag-danger">Ensemble voting</span>
+  </div>
+</div>
